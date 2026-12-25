@@ -122,11 +122,36 @@ function items(o: unknown, out: Item[] = []): Item[] {
   return out;
 }
 
-async function find(t: Track) {
-  const r = await api('search', {
-    query: `${t.title} ${t.artists.split(',')[0]}`,
-    params: 'EgWKAQIIAWoMEA4QChADEAQQCRAF',
+// Signed-in search is skewed by the account's history and misses obvious songs, so search signed
+// out (like the phone app) and only fall back to the account if YouTube refuses.
+async function search(query: string) {
+  const body = { query, params: 'EgWKAQIIAWoMEA4QChADEAQQCRAF' };
+  const client = (
+    cfg().get('INNERTUBE_CONTEXT') as unknown as {
+      client: { clientVersion: string; gl?: string };
+    }
+  ).client;
+  const r = await fetch('/youtubei/v1/search?prettyPrint=false', {
+    method: 'POST',
+    credentials: 'omit',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      context: {
+        client: {
+          clientName: 'WEB_REMIX',
+          clientVersion: client.clientVersion,
+          hl: 'en',
+          gl: client.gl ?? 'US',
+        },
+      },
+      ...body,
+    }),
   });
+  return r.ok ? r.json() : api('search', body);
+}
+
+async function find(t: Track) {
+  const r = await search(`${t.title} ${t.artists.split(',')[0]}`);
   let best: string | null = null;
   let top = 0.8;
   for (const it of items(r).slice(0, 5)) {

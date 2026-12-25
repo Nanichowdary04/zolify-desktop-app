@@ -38,7 +38,9 @@ export function score(
   )
     s += 0.5;
   const d = ytInfo.match(/(\d+):(\d\d)(?!.*\d:\d)/);
-  if (d && secs > 0)
-    s -= Math.min(Math.abs(+d[1] * 60 + +d[2] - secs), 60) / 120;
+  if (d && secs > 0) {
+    const mins = +d[1] * 60;
+    s -= Math.min(Math.abs(mins + +d[2] - secs), 60) / 120;
+  }
   return s;
 }
