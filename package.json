@@ -3,16 +3,16 @@
   "name": "zolify",
   "desktopName": "com.nani.zolify",
   "productName": "Zolify",
-  "version": "3.12.1",
+  "version": "3.12.2",
   "description": "Zolify - ad-free YouTube Music desktop app with Spotify import (fork of Pear Desktop)",
   "main": "./dist/main/index.js",
   "type": "module",
   "license": "MIT",
-  "repository": "pear-devs/pear-desktop",
+  "repository": "Nanichowdary04/zolify-desktop-app",
   "author": {
     "name": "th-ch",
     "email": "th-ch@users.noreply.github.com",
-    "url": "https://github.com/pear-devs/pear-desktop"
+    "url": "https://github.com/Nanichowdary04/zolify-desktop-app"
   },
   "scripts": {
     "postinstall": "pnpm install-electron",
