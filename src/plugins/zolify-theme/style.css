@@ -1,0 +1,62 @@
+:root,
+ytmusic-app {
+  --ytmusic-general-background-a: #121212 !important;
+  --ytmusic-general-background-b: #121212 !important;
+  --ytmusic-general-background-c: #121212 !important;
+  --ytmusic-brand-background-solid: #121212 !important;
+  --ytmusic-player-bar-background: #181818 !important;
+  --ytmusic-nav-bar: #121212 !important;
+  --yt-spec-call-to-action: #1db954 !important;
+  --yt-spec-brand-button-background: #1db954 !important;
+  --paper-slider-active-color: #1db954 !important;
+  --paper-slider-knob-color: #1db954 !important;
+  --paper-slider-knob-start-color: #1db954 !important;
+  --paper-slider-secondary-color: #4d4d4d !important;
+}
+html,
+body,
+ytmusic-app,
+#layout,
+ytmusic-browse-response,
+#nav-bar-background,
+ytmusic-nav-bar {
+  background: #121212 !important;
+}
+ytmusic-player-bar,
+#player-bar-background {
+  background: #181818 !important;
+}
+#guide-wrapper,
+#guide-spacer,
+ytmusic-guide-renderer,
+#mini-guide-background {
+  background: #000 !important;
+}
+#progress-bar {
+  --paper-slider-active-color: #1db954 !important;
+  --paper-slider-knob-color: #1db954 !important;
+}
+ytmusic-chip-cloud-chip-renderer[chip-style='STYLE_PRIMARY'],
+ytmusic-chip-cloud-chip-renderer[is-selected] a {
+  background: #1db954 !important;
+  color: #000 !important;
+}
+ytmusic-nav-bar .left-content a.ytmusic-logo > :not(.zolify-logo),
+ytmusic-nav-bar #left-content picture {
+  display: none !important;
+}
+.zolify-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    700 22px/1 Roboto,
+    Arial,
+    sans-serif;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+.zolify-logo img {
+  width: 32px;
+  height: 28px;
+}

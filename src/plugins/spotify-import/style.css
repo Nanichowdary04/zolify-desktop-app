@@ -1,0 +1,182 @@
+#zolify-btn {
+  margin-left: 12px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 20px;
+  background: #1db954;
+  color: #000;
+  font:
+    600 14px Roboto,
+    Arial,
+    sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#zolify-btn:hover {
+  filter: brightness(1.1);
+}
+#zolify-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#zolify-modal .card {
+  width: 520px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background: #181818;
+  border-radius: 16px;
+  padding: 24px;
+  color: #fff;
+  font-family: Roboto, Arial, sans-serif;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+#zolify-modal h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+#zolify-modal .hint {
+  color: #b3b3b3;
+  font-size: 14px;
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+#zolify-modal .field {
+  display: flex;
+  gap: 8px;
+  background: #242424;
+  border-radius: 12px;
+  padding: 6px 6px 6px 14px;
+}
+#zolify-modal input {
+  flex: 1;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: #fff;
+  font-size: 15px;
+}
+#zolify-modal .chip {
+  background: #1a3a26;
+  color: #1db954;
+  border: 0;
+  border-radius: 18px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#zolify-modal h3 {
+  margin: 18px 0 6px;
+  font:
+    700 15px Roboto,
+    Arial,
+    sans-serif;
+  color: #fff;
+}
+#zolify-modal .row .chip {
+  margin-left: 8px;
+  flex: none;
+}
+#zolify-modal .go {
+  margin-top: 14px;
+  height: 48px;
+  border: 0;
+  border-radius: 24px;
+  background: #1db954;
+  color: #000;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#zolify-modal .go:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#zolify-modal .status {
+  margin-top: 18px;
+  font-weight: 600;
+}
+#zolify-modal .status.err {
+  color: #ff6b6b;
+}
+#zolify-modal .bar {
+  height: 5px;
+  background: #333;
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+#zolify-modal .bar div {
+  height: 100%;
+  width: 0;
+  background: #1db954;
+  transition: width 0.3s;
+}
+#zolify-modal .done {
+  margin-top: 16px;
+  background: #1a2e22;
+  border-radius: 14px;
+  padding: 16px;
+}
+#zolify-modal .done b {
+  display: block;
+  color: #1db954;
+  font-size: 13px;
+}
+#zolify-modal .done .name {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 6px 0 2px;
+}
+#zolify-modal .done .sub {
+  color: #b3b3b3;
+  font-size: 14px;
+}
+#zolify-modal .list {
+  margin-top: 12px;
+  overflow: auto;
+  flex: 1;
+}
+#zolify-modal .row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+}
+#zolify-modal .ic {
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex: none;
+}
+#zolify-modal .t {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+#zolify-modal .a {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: #8a8a8a;
+}
+#zolify-modal .x {
+  position: absolute;
+  margin: -8px 0 0 448px;
+  background: none;
+  border: 0;
+  color: #b3b3b3;
+  font-size: 22px;
+  cursor: pointer;
+}

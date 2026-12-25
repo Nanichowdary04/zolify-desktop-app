@@ -1,3 +1,16 @@
+# Zolify Desktop
+
+A personal fork of [Pear Desktop](https://github.com/pear-devs/pear-desktop) (MIT) with:
+
+- **Zolify** name and green headphones icon
+- **Zolify Theme** plugin: Spotify-style green and black look (on by default)
+- **Spotify Import** plugin: an "Import from Spotify" button that copies a public Spotify playlist into your YouTube Music Library (sign in first)
+- Ad blocker ("Do Not Track" plugin) switched on from the first launch
+
+Build: `pnpm install`, then `pnpm dist:win`. Everything below is the original Pear Desktop README.
+
+---
+
 <div align="center">
 
 # :pear: Pear Desktop
