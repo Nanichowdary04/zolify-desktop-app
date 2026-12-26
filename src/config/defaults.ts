@@ -72,6 +72,7 @@ export const defaultConfig: DefaultConfig = {
     overrideUserAgent: false,
     usePodcastParticipantAsArtist: false,
     themes: [],
+    customWindowTitle: 'Zolify',
   },
   'plugins': {},
 };

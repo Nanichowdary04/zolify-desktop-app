@@ -596,6 +596,8 @@ app.once('browser-window-created', (_event, win) => {
       }
 
       if (
+        // Only the main page failing means YTM is unreachable; blocked ad iframes fail too
+        isMainFrame &&
         errorCode !== -3 &&
         // Workaround for #2435
         !URL.parse(validatedURL)?.hostname?.includes('doubleclick.net')
