@@ -2,18 +2,24 @@ import { createPlugin } from '@/utils';
 
 import style from './style.css?inline';
 
+// Stitch design logo: emerald circle with sound bars
 const LOGO =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 18 88 76">' +
-      '<path d="M20 62V52a30 30 0 0 1 60 0v10" stroke="#1DB954" stroke-width="9" fill="none" stroke-linecap="round"/>' +
-      '<rect x="11" y="56" width="20" height="32" rx="8" fill="#1DB954"/><rect x="69" y="56" width="20" height="32" rx="8" fill="#1DB954"/>' +
-      '<path d="M42 50 62 62 42 74z" fill="#fff"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' +
+      '<circle cx="16" cy="16" r="16" fill="#1ED760"/>' +
+      '<g fill="#0A0A0A"><rect x="8" y="13" width="2.4" height="6" rx="1.2"/>' +
+      '<rect x="11.9" y="9" width="2.4" height="14" rx="1.2"/><rect x="15.8" y="11" width="2.4" height="10" rx="1.2"/>' +
+      '<rect x="19.7" y="7.5" width="2.4" height="17" rx="1.2"/><rect x="23.6" y="12.5" width="2.4" height="7" rx="1.2"/></g></svg>',
   );
+
+const FONTS =
+  'https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Red+Hat+Text:wght@500;700&family=Source+Code+Pro&display=swap';
 
 export default createPlugin({
   name: () => 'Zolify Theme',
-  description: () => 'Spotify-style green and black look with the Zolify logo.',
+  description: () =>
+    'Zolify design: dark panels, emerald accents and the Zolify logo.',
   restartNeeded: false,
   config: { enabled: true },
   renderer: {
@@ -23,6 +29,13 @@ export default createPlugin({
     async start() {
       this.styleSheet = new CSSStyleSheet();
       await this.styleSheet.replace(style);
+      if (!document.getElementById('zolify-fonts')) {
+        const link = document.createElement('link');
+        link.id = 'zolify-fonts';
+        link.rel = 'stylesheet';
+        link.href = FONTS;
+        document.head.append(link);
+      }
       document.adoptedStyleSheets = [
         ...document.adoptedStyleSheets,
         this.styleSheet,
